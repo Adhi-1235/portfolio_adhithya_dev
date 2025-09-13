@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adhithya LP — Portfolio</title>
+  <meta name="description" content="Adhithya LP — B.Tech (CSBS) • AI | Full-Stack | Data & Product" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* default (Corporate Gray) */
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --muted: rgba(17,24,39,0.6);
+      --primary: #2E3A59;
+      --secondary: #4B556E;
+      --accent: #9CA3AF;
+      --card: rgba(16,24,40,0.03);
+      --glass: rgba(255,255,255,0.6);
+      --radius: 12px;
+      --max-width: 1100px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* Smooth transitions for theme changes */
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.45;
+      transition: background-color .45s var(--ease), color .45s var(--ease);
+    }
+
+    a{ color:inherit; text-decoration:none }
+
+    /* Header / Nav */
+    header.site-header{ position:fixed; top:12px; left:50%; transform:translateX(-50%); width:calc(100% - 40px); max-width:var(--max-width); z-index:60; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand{ display:flex; gap:12px; align-items:center }
+    .nav{ display:flex; gap:12px; align-items:center }
+    .nav a{ padding:10px 12px; border-radius:10px; color:var(--muted); font-weight:600; font-size:14px }
+    .nav a:hover{ color:var(--text); background:var(--card); transform:translateY(-2px); }
+
+    /* mobile menu */
+    .menu-toggle{ display:none; background:none; border:0; font-size:20px; padding:8px; border-radius:10px }
+
+    /* Hero */
+    .container{ width:calc(100% - 40px); max-width:var(--max-width); margin:0 auto; padding:96px 20px 40px; }
+    .hero{ display:flex; gap:28px; align-items:center; justify-content:space-between; margin-top:40px;}
+    .hero-left{ flex:1; min-width:260px }
+    .eyebrow{ display:inline-block; color:var(--secondary); font-weight:700; letter-spacing:1px; font-size:12px; background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent); padding:6px 10px; border-radius:999px }
+    h1.title{ font-family: 'Playfair Display', serif; font-size:44px; margin-top:18px; margin-bottom:10px }
+    p.lead{ color:var(--muted); margin-bottom:20px; max-width:58ch }
+    .ctas{ display:flex; gap:12px; align-items:center }
+    .btn{ padding:12px 16px; border-radius:10px; border:0; cursor:pointer; font-weight:700 }
+    .btn-primary{ background:var(--primary); color:var(--surface); box-shadow: 0 8px 28px rgba(30,40,80,0.08); }
+    .btn-outline{ background:transparent; border:1px solid var(--card); color:var(--text) }
+
+    .hero-right{ width:420px; max-width:42vw; min-width:240px }
+    .card-hero{ background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent); padding:18px; border-radius:16px; box-shadow:0 10px 30px rgba(16,24,40,0.05) }
+
+    /* Sections */
+    section{ margin-top:36px }
+    .section-title{ font-size:20px; margin-bottom:12px; font-weight:700 }
+    .grid{ display:grid; gap:16px }
+
+    /* About */
+    .about-wrap{ display:flex; gap:20px; align-items:flex-start }
+    .avatar{ width:120px; height:120px; border-radius:16px; background:linear-gradient(180deg,var(--primary),var(--secondary)); display:grid; place-items:center; color:var(--surface); font-weight:800; font-size:28px }
+    .bio{ flex:1 }
+
+    /* Skills */
+    .skills{ display:flex; gap:10px; flex-wrap:wrap }
+    .skill{ background:var(--card); padding:8px 12px; border-radius:999px; font-weight:600; color:var(--text) }
+
+    /* Projects */
+    .projects-grid{ grid-template-columns:repeat(2, 1fr); }
+    .proj-card{ background:var(--surface); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(16,24,40,0.04); transition:transform .28s var(--ease), box-shadow .28s var(--ease); border:1px solid rgba(0,0,0,0.03) }
+    .proj-card:hover{ transform:translateY(-8px); box-shadow:0 16px 40px rgba(16,24,40,0.08) }
+    .chips{ margin-top:8px; display:flex; gap:8px; flex-wrap:wrap }
+
+    /* Blog */
+    .blog-list{ grid-template-columns:repeat(2, 1fr) }
+    .blog-card{ padding:16px; border-radius:12px; background:var(--surface); box-shadow:0 6px 18px rgba(16,24,40,0.04) }
+
+    /* Talks */
+    .talk{ padding:12px; border-radius:10px; background:var(--card); }
+
+    /* GitHub Repos */
+    .repos-grid{ grid-template-columns:repeat(2, 1fr) }
+    .repo{ padding:12px; background:linear-gradient(180deg, rgba(0,0,0,0.01), transparent); border-radius:10px }
+
+    /* Podcasts */
+    .pod-ep{ padding:12px; border-radius:10px; background:var(--surface); box-shadow:0 6px 18px rgba(16,24,40,0.04); border:1px solid rgba(0,0,0,0.03);}
+    /* Episode title (clickable) */
+    .pod-title{ font-weight:700; color:var(--text); text-decoration:none; font-size:1rem; line-height:1.2; transition:color .18s ease, transform .18s ease; display:inline-block;}
+    /* External link (small pill) */
+    .pod-link{ background:transparent; border:1px solid rgba(0,0,0,0.06); padding:6px 10px; border-radius:8px; font-size:13px; color:var(--muted); text-decoration:none; transition:background .18s ease, color .18s ease, transform .18s ease;}
+    /* Hover effects */
+    .pod-ep:hover .pod-title{ color: var(--primary); transform:translateY(-2px); }
+    .pod-ep:hover .pod-link{ background:var(--primary); color:var(--surface); transform:translateY(-2px); border-color:transparent; }
+
+    /* Small responsive tweaks */
+    @media (max-width:720px){
+      .pod-ep{ padding:10px; }
+      .pod-link{ padding:6px 8px; font-size:12px; }
+      .pod-title{ font-size:.95rem; }
+    }
+
+    /* Ensure audio player fits inside card */
+    .pod-ep audio{ border-radius:8px; outline:none; }
+
+    /* Contact Section */
+    #contact { padding:20px; border-radius:10px; background:var(--surface); box-shadow:0 6px 18px rgba(16,24,40,0.06);}
+
+    /* Social Buttons */
+    .social-links { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px;}
+    .social-btn { text-decoration:none; padding:10px 14px; border-radius:8px; background:var(--primary); color:var(--surface); font-weight:600; font-size:14px; transition:transform .2s ease, background .2s ease;}
+    .social-btn:hover { transform:translateY(-2px); background:var(--primary-dark);}
+
+    /* Copy Email */
+    .copy-btn { margin-bottom:20px; padding:8px 12px; border:none; border-radius:6px; background:var(--muted); color:var(--surface); font-size:14px; cursor:pointer; transition:background .2s ease;}
+    .copy-btn:hover { background:var(--primary); }
+
+    
+
+    /* Responsive */
+    @media(max-width:720px){
+      .social-links{ flex-direction:column; }
+    }
+
+
+    /* Footer */
+    footer{ margin-top:40px; padding:28px 20px; border-radius:12px; background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent); display:flex; justify-content:space-between; gap:20px; align-items:center }
+
+    /* Reveal on scroll */
+    .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease) }
+    .reveal.in-view{ opacity:1; transform:none }
+
+    /* Splash Intro */
+    #splash{ position:fixed; inset:0; display:grid; place-items:center; background:linear-gradient(180deg,var(--primary),var(--secondary)); color:var(--surface); z-index:80 }
+    .splash-inner{ text-align:center }
+    .splash-logo{ width:120px; height:120px; border-radius:20px; display:grid; place-items:center; background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04)); font-weight:800; font-size:40px; transform:translateY(0); opacity:0; animation:logoPop .4s cubic-bezier(.2,.9,.2,1) .2s forwards }
+    @keyframes logoPop{ from{ opacity:0; transform:scale(.6) rotate(-6deg) } to{ opacity:1; transform:scale(1) rotate(0deg) } }
+    .splash-name{ margin-top:14px; font-size:22px; letter-spacing:6px; opacity:0; transform:translateY(8px); animation:nameIn 1.0s cubic-bezier(.2,.9,.2,1) 1s forwards }
+    @keyframes nameIn{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:translateY(0) } }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{ flex-direction:column-reverse; align-items:flex-start }
+      .projects-grid, .blog-list, .repos-grid{ grid-template-columns:1fr }
+      header.site-header{ width:calc(100% - 28px); }
+      .menu-toggle{ display:inline-block }
+      .nav{ display:none }
+      .hero-right{ width:100% }
+    }
+
+    @media (max-width:520px){
+      .container{ padding:56px 16px 24px }
+      h1.title{ font-size:32px }
+      .logo-mark{ width:40px; height:40px }
+      .avatar{ width:92px; height:92px }
+    }
+
+    /* tiny helpers */
+    .muted{ color:var(--muted) }
+    .small{ font-size:13px }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH / INTRO -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <!-- Replace the square below with your SVG logo if you have one -->
+      <div class="splash-logo" id="splashLogo">Adhithya</div>
+      <div class="splash-name" id="splashName">Software developer</div>
+    </div>
+  </div>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <div style="display:flex;flex-direction:column;line-height:1">
+        <div style="font-weight:700; font-size: medium;"><p style="font-style:italic; font-family:'Times New Roman', Times, serif" >Adhithya.dev</p></div>
+      </div>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#blog">Blog</a>
+      <a href="#talks">Talks</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-outline" id="downloadResume">Download CV</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- MAIN SITE -->
+  <main id="app" class="container" role="main" aria-live="polite">
+
+    <!-- HERO -->
+    <section id="home" class="hero reveal">
+      <div class="hero-left">
+        <div class="eyebrow">Hey I'm Adhithya</div>
+        <h1 class="title">AI, Full-Stack Developer, Data Analyst</h1>
+        <p class="lead">I build intelligent web apps and data platforms that merge AI, analytics, and modern development. I’m skilled at creating machine learning prototypes, end-to-end software systems, and clear data visualizations that drive business decisions.</p>
+        <div class="ctas">
+          <button class="btn btn-primary" onclick="scrollToSection('projects')">View Projects</button>
+          <button class="btn btn-primary" id="downloadres">Download resume</button>
+          <button class="btn btn-outline" onclick="scrollToSection('about')">About Me</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="card-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Featured Project</div>
+              <div class="muted small">AI Skin Diagnostic System</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;font-size:18px">MobileNetV2</div>
+              <div class="muted small">Streamlit • Ensemble • HAM10000</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+            <div class="skill">Python</div>
+            <div class="skill">TensorFlow</div>
+            <div class="skill">Streamlit</div>
+            <div class="skill">numpy</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="section-title">About Me</div>
+      <div class="about-wrap">
+        <div class="avatar">A</div>
+        <div class="bio">
+          <p><strong>I'm Final-year B.Tech student in Computer Science and Business Systems</strong>student with a strong passion for building intelligent solutions that combine technology, creativity, and real-world impact. My journey so far has been a blend of academics, hands-on development, and content creation. I specialize in areas like machine learning, full-stack development, and business-driven problem solving, with projects that include an <strong>AI Based Skin Diagnostic System</strong> using MobileNetV2 and metadata fusion on the HAM10000 dataset, a <strong>Hospital Appointment System</strong> developed during my internship at Retech Solutions using Java and MySQL, and an <strong>Event Management Website</strong> designed with PHP, JavaScript, and SQL.</p>
+          <p>Beyond development, I enjoy exploring data-driven insights through <em>Power BI dashboards</em>, working with APIs, and applying transfer learning strategies for healthcare and analytics applications. I actively participate in hackathons and innovation challenges such as the <strong>MSME Idea Hackathon</strong> and contribute to my Institution’s Innovation Council. Alongside coding, I create and share knowledge through <em>blogs, workshops, talks, and podcasts</em>, helping peers learn technical and career-related skills.</p>
+          <p>I see myself not just as a developer, but as a <strong>problem solver and innovator</strong>—someone who thrives at the intersection of technology, research, and business systems. My goal is to keep learning, contribute meaningfully through impactful projects, and grow into a professional who builds solutions that are both technically sound and valuable to society.</p>
+          <div style="margin-top:12px" class="muted">Location: Chennai, India • Email: techclevercode@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- Education + Certifications -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px">
+        <div>
+          <div class="section-title">Education</div>
+          <div style="background:var(--surface); padding:14px; border-radius:12px">
+            <div style="font-weight:700">B.Tech — Computer Science and Business Systems (CSBS)</div>
+            <div class="muted small">Jerusalem college of Engineering • 2022 — 2026 • CGPA: 8.3 </div>
+            <ul style="margin-top:8px" class="muted small">
+              <li>Relevant coursework: AI, Machine Learning, DBMS, Business Analytics, Software Engineering, Management and finance.</li>
+              <li>Capstone: AI-based Skin Diagnostic System (HAM10000)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <div class="section-title">Certifications & Online Learning</div>
+          <div style="background:var(--surface); padding:14px; border-radius:12px">
+            <ul style="margin:0" class="small muted">
+              <a href="https://drive.google.com/file/d/1Ga3zVTU5LNn-o2WZT8xbnFTK42x6nwXh/view?usp=drive_link"><li>Prompt engineering — Solo learn • Jun 2025</li></a>
+              <a href="https://drive.google.com/file/d/1g5P7vlRWK73K2-0onuVcUph8BSVQRHFH/view?usp=drive_link"><li>Quantum computing— IIT Roorkee, CDAC , MEIT • May 2025</li></a>
+              <a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_adhithyafsdmasterclass-activity-7304730877824012288--JoH?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk"><li>Full-Stack Development Masterclass — Novitech R&D Private limited • March 2025</li></a>  
+              <a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_ibm-skillsbuild-cybersecurity-activity-7299067972675850241-p0Up?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk"><li>Cyber Security Fundamentals — IBM Skillsbuild • Feb 2025</li></a>
+              <a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_data-analytics-masterclass-activity-7291677943318069248-xdPo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk"><li>Data analytics Masterclass — Novitech R&D Private limited • Jan 2025</li></a> 
+              <a href="https://drive.google.com/file/d/1Grw6zdWyT_AO1ifu0K8lBOvcLdcZFmdu/view?usp=sharing"><li>Artificial intelligence Fundamentals — IBM Skillsbuild • Jan 2025</li></a>
+              <a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_introduction-to-data-science-activity-7243206055554400256-BGmV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk"><li>Introduction to data science — Cisco networking acadamy • Sep 2024</li></a>
+              <a href="https://www.guvi.in/share-certificate/T1A07g75GE21j2082d"><li>Mastering Figma beginner to advanced — Guvi • Jul 2024</li></a>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="section-title">Technical & Business Skills</div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap">
+        <div style="flex:1; min-width:240px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700">Technical Skills</div>
+          <div style="margin-top:8px" class="skills">
+            <div class="skill">Python</div>
+            <div class="skill">Java</div>
+            <div class="skill">TensorFlow / Keras</div>
+            <div class="skill">scikit-learn</div>
+            <div class="skill">HTML/CSS/JS</div>
+            <div class="skill">PHP</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">Power BI</div>
+            <div class="skill">Streamlit</div>
+          </div>
+        </div>
+
+        <div style="flex:1; min-width:240px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700">Business & Professional Skills</div>
+          <ul style="margin-top:8px" class="muted small">
+            <li>Business Analysis • Requirement gathering</li>
+            <li>Project documentation • SDLC understanding</li>
+            <li>Communication • Presentations • Mentoring</li>
+            <li>Agile basics • Team collaboration</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-title">Projects (Technical)</div>
+      <div class="grid projects-grid" style="grid-template-columns:repeat(2,1fr);">
+
+        <!-- Project 1 -->
+        <article class="proj-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:700"><a href="https://github.com/Adhi-1235/AI_based_skin_diagnostic_system.git">AI Skin Diagnostic System</a></div>
+              <div class="muted small">MobileNetV2 • Ensemble fusion • HAM10000</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted)">Final year project</div>
+          </div>
+          <p class="muted small" style="margin-top:8px">Built a transfer-learning pipeline using MobileNetV2 and combined image probabilities with metadata models (Logistic Regression / Random Forest / XGBoost) to improve diagnostic accuracy. Deployed a demo using Streamlit.</p>
+          <div class="chips">
+            <span class="skill">Python</span>
+            <span class="skill">TensorFlow</span>
+            <span class="skill">Streamlit</span>
+            <a class="skill" href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/AI_based_skin_diagnostic_system.git')">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="proj-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:700"><a href="https://github.com/Adhi-1235/event_management.git">Event Management Website</a></div>
+              <div class="muted small">PHP • MySQL • JS</div>
+            </div>
+            <div class="muted small">Mini-Project</div>
+          </div>
+          <p class="muted small" style="margin-top:8px">An event planning platform with event creation, vendor selection, and comparison. Includes a roadmap to add Dialogflow chatbot for assisted planning.</p>
+          <div class="chips">
+            <span class="skill">HTML/CSS</span>
+            <span class="skill">PHP</span>
+            <a class="skill" href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/event_management.git')">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="proj-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:700"><a href="https://github.com/Adhi-1235/Sentiment_analysis.git">Sentiment analysis using NLP</a></div>
+              <div class="muted small">OpenCV • Tkinter • NumPy • python </div>
+            </div>
+            <div class="muted small">Internship</div>
+          </div>
+          <p class="muted small" style="margin-top:8px">Developed a sentiment analysis project using NLP and executing it on Google Colab to classify text as positive, negative, or neutral.</p>
+          <div class="chips">
+            <span class="skill">Python</span>
+            <span class="skill">ML model</span>
+            <a class="skill" href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/Sentiment_analysis.git')">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="proj-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:700"><a href="https://github.com/Adhi-1235/stegnography.git">Data Hiding images using stegnography</a></div>
+              <div class="muted small">OpenCV • Tkinter • NumPy • python </div>
+            </div>
+            <div class="muted small">Internship</div>
+          </div>
+          <p class="muted small" style="margin-top:8px">A stegnography apprach that enables to hide data either text or pdf that could be hide into a image.</p>
+          <div class="chips">
+            <span class="skill">Python</span>
+            <span class="skill">OpenCV</span>
+            <a class="skill" href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/stegnography.git')">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="proj-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:700"><a href="https://github.com/Adhi-1235/PowerBI_dashboard.git">Energy Consumption Dashboard</a></div>
+              <div class="muted small">Power BI • DAX</div>
+            </div>
+            <div class="muted small">Analytics</div>
+          </div>
+          <p class="muted small" style="margin-top:8px">Interactive Power BI dashboard to track consumption trends, detect anomalies, and provide insights for cost optimization.</p>
+          <div class="chips">
+            <span class="skill">Power BI</span>
+            <a class="skill" href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/PowerBI_dashboard.git')">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="proj-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:700"><a href="https://github.com/Adhi-1235/Appointment_system.git">Hospital Appointment System</a></div>
+              <div class="muted small">Java (Servlets) • MySQL • Postman</div>
+            </div>
+            <div class="muted small">Internship</div>
+          </div>
+          <p class="muted small" style="margin-top:8px">Full-stack Java application for appointment management with role-based access. Implemented prepared statements, session management, and Postman-tested endpoints.</p>
+          <div class="chips">
+            <span class="skill">Java</span>
+            <span class="skill">MySQL</span>
+            <a class="skill" href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/Appointment_system.git')">GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH & INNOVATION -->
+    <section id="research" class="reveal">
+      <div class="section-title">Research & Innovation</div>
+      <div style="background:var(--surface); padding:14px; border-radius:12px">
+        <p class="muted small"><strong>• AI Skin Diagnostic System using MobileNetV2 (ongoing)</strong></p>
+              <p class="muted small">Research focused on building a deep learning model for early skin disease detection, preparing for publication as a research paper.</p>
+        <p class="muted small"><strong>• Women Safety Analytics Platform (2024) - Smart india hackathon</strong></p>
+              <p class="muted small">Developed a data-driven solution for analyzing safety patterns and enhancing women’s safety through AI-based monitoring and predictive analytics.</p>
+        <p class="muted small"><strong>• AI-based Early Disease Detection Platform (2024) -MSME Idea Hackathon 4.0</strong></p>
+              <p class="muted small">Proposed an intelligent healthcare solution leveraging machine learning to detect diseases at an early stage, improving preventive care and patient outcomes.</p>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="section-title">Internship Experience</div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap">
+        <div style="flex:1; min-width:260px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700"><a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_artificialintelligence-microsoftai-azure-activity-7350006655117348864-kyWm?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk">AI Azure intern - AICTE, Edunet, Microsoft</a></div>
+          <div class="muted small">May 2025 — Jun 2025</div>
+          <ul class="muted small" style="margin-top:8px">
+            <li>Gained hands-on experience in AI, ML, DL, and Generative AI through Microsoft Learn modules, expert masterclasses, and practical exercises using Azure services (e.g., Custom Vision).</li>
+            <li>Developed and presented a real-world AI project applying deep learning models for image classification, showcasing skills in cloud-based AI implementation, model training, and deployment.</li>
+          </ul>
+        </div>
+
+        <div style="flex:1; min-width:260px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700"><a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_adhithya-lpinternship-activity-7307761554668539904-ySxY?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk">Edunet foundation IBM skillsbuild Cybersecurity</a></div>
+          <div class="muted small">Jan 2025 — Feb 2025</div>
+          <ul class="muted small" style="margin-top:8px">
+            <li>Designed and implemented a steganography-based secure communication system using LSB technique with passcode and message length embedding for enhanced confidentiality.</li>
+            <li>Utilized lossless PNG format to preserve hidden data integrity and built a user-friendly GUI for seamless encryption and decryption.</li>
+          </ul>
+        </div>
+
+        <div style="flex:1; min-width:260px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700"><a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_adhithya-lpartificial-intelligence-and-data-activity-7318331030321483778-XOGf?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk">Shell-Edunet Skillsbuilt AICTE internship</a></div>
+          <div class="muted small">Dec 2025 — Jan 2025</div>
+          <ul class="muted small" style="margin-top:8px">
+            <li>I worked on analyzing energy consumption trends using Power BI. My responsibilities included collecting, cleaning, and standardizing large datasets to ensure data quality and accuracy.</li>
+            <li>I generated actionable insights, enabling stakeholders to optimize energy consumption, reduce costs, and align with sustainability goals.</li>
+          </ul>
+        </div>
+
+        <div style="flex:1; min-width:260px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700"><a href="https://www.linkedin.com/posts/adhithya-lp-14b81a271_codsoft-internship-activity-7233305117565837312-MbOC?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKBxUsBctn2wyQYkqM_wumQW1M-AidsFGk">Web Developer Intern — Codsoft</a></div>
+          <div class="muted small">Jul 2024 — Aug 2024</div>
+          <ul class="muted small" style="margin-top:8px">
+            <li>Built three kinds of taks based on travelling wesite, Simple calculator and Portfolio.</li>
+            <li>It can be developed through frontend technologies as HTML, CSS and JS.</li>
+          </ul>
+        </div>
+
+        <div style="flex:1; min-width:260px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700"><a href="https://media.licdn.com/dms/image/v2/D562DAQEhDRYXs6PmoQ/profile-treasury-image-shrink_1280_1280/B56Zknru7OH8AQ-/0/1757307406394?e=1758103200&v=beta&t=2pIZ_wkHrTJCYp2ldptz3XvGQkRTYo1alUbGrXSmn1c">Full-Stack Developer Intern — Retech Solutions Pvt Ltd</a></div>
+          <div class="muted small">Jun 2024 — Jun 2024</div>
+          <ul class="muted small" style="margin-top:8px">
+            <li>Built Hospital Appointment System modules using Java Servlets and MySQL.</li>
+            <li>Documented APIs and improved error handling; tested endpoints with Postman.</li>
+          </ul>
+        </div>
+
+        <div style="flex:1; min-width:260px; background:var(--surface); padding:14px; border-radius:12px">
+          <div style="font-weight:700">Mentoring & Teaching</div>
+          <div class="muted small">2024 — Present</div>
+          <p class="muted small" style="margin-top:8px">provide valuable materials and resources for peers and provided Git/GitHub guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="reveal">
+      <div class="section-title">Achievements & Certifications</div>
+      <ul class="muted small">
+        <li>ongoing GreeksforGreeks 160-Day Coding Challenge.</li>
+        <li>Participate 2 day workshop on Web-pen tester & bug bountry hunter conducted by cappriciosec university.</li>
+        <li>Participate cybersecurity skilling course offered by tech Mahendira Foundation through skill India Digital Hub.</li>
+        <li>Participate Blockchain Unlocked Event by OPSC conducted by office of student welfare VIT.</li>
+        <li>Participate Introduction of artificial intelligence conducted by GUVI.</li>
+        <li>Completion of Data analytics job simulation on accenture through forage.</li>
+        <li>Participate NM-AU-TNCPL an idea presentation conducted by GUVI.</li>
+        <li>Participate 2 day workshop for placement preparation on Abhyday IIT bombay.</li>
+        <li>Participate for contribute towards the idea for Viskit Bharath 2047.</li>
+        <li>Completion of communication skills conducted by Tcsion .</li>
+        <li>Participate Hackathon '23 competition conducted by Inter college department.</li>
+        <li>Participate chandrayan mahaquiz competition conducted by ISRO.</li>
+      </ul>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="reveal">
+      <div class="section-title">Blog & Writing</div>
+      <div class="grid blog-list" style="grid-template-columns:repeat(2,1fr);">
+
+        <article class="blog-card">
+          <div style="font-weight:700">AI in Early Disease Detection: Opportunities and Challenges</div>
+          <div class="muted small" style="margin-top:6px">Published: Jul 2025 • 850 words</div>
+          <p class="muted small" style="margin-top:8px">AI models can accelerate early screening for diseases when deployed responsibly. In this post I explain transfer learning with MobileNetV2, dataset nuances (HAM10000), class imbalance mitigation, and the importance of interpretability and clinical validation.</p>
+          <details style="margin-top:8px">
+            <summary>Read more</summary>
+            <div class="muted small" style="margin-top:8px">
+              <p><strong>Introduction</strong> — Early disease detection is a field with high potential; ML can assist dermatologists by prioritizing suspicious lesions for review. I used MobileNetV2 pre-trained on ImageNet and fine-tuned with augmentations to tackle the HAM10000 dataset's skewed classes.</p>
+              <p><strong>Approach</strong> — Data cleaning, stratified k-fold, calibration, metadata fusion (age, sex, lesion location) via XGBoost stacking. While accuracy improved, careful error analysis revealed biases — a reminder to treat ML as an assistant, not a diagnosis tool.</p>
+              <p><strong>Conclusion</strong> — ML systems must be validated with real clinical workflows, and ethics & privacy must be central.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="blog-card">
+          <div style="font-weight:700">Balancing Tech Skills with Business Mindset</div>
+          <div class="muted small" style="margin-top:6px">Published: Apr 2025 • 650 words</div>
+          <p class="muted small" style="margin-top:8px">Studying CSBS taught me to connect technical solutions to business outcomes. I outline frameworks for thinking in product terms, simple metrics to measure value, and how to present technical work to non-technical stakeholders.</p>
+          <details style="margin-top:8px">
+            <summary>Read more</summary>
+            <div class="muted small" style="margin-top:8px">
+              <p>When building an ML model, ask: what business question does it answer? Be explicit about KPIs (time saved, accuracy improvements) and show prototypes early. Cross-functional communication and concise one-page documentation help projects win buy-in.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="blog-card">
+          <div style="font-weight:700">Consistency in Learning: My GFG 160-Day Challenge</div>
+          <div class="muted small" style="margin-top:6px">Published: Feb 2025 • 720 words</div>
+          <p class="muted small" style="margin-top:8px">This post shares a daily practice routine, how to track progress, and tips for staying motivated. I include a 12-week schedule for problem-solving and resources to follow.</p>
+          <details style="margin-top:8px">
+            <summary>Read more</summary>
+            <div class="muted small" style="margin-top:8px">
+              <p>Key habits: short daily goals, review & annotate solutions, teach peers, and use spaced repetition. I also talk about using GitHub to store your problem solutions and building mini-projects to apply new concepts.</p>
+            </div>
+          </details>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TALKS & PRESENTATIONS -->
+    <section id="talks" class="reveal">
+      <div class="section-title">Talks & Presentations</div>
+      <div style="display:grid; gap:12px">
+        <div class="talk">
+          <div style="font-weight:700">AI-Based Skin Diagnostic System — Department Seminar</div>
+          <div class="muted small">Audience: Faculty & Students • Date: Jul 2025</div>
+          <p class="muted small" style="margin-top:8px">Presented methodology, model performance, limitations, and ethical considerations. Slide deck includes architecture, dataset exploration, and demo screenshots.</p>
+        </div>
+
+        <div class="talk">
+          <div style="font-weight:700">Full Stack Development Masterclass</div>
+          <div class="muted small">Audience: Peers • Date: Jun 2025</div>
+          <p class="muted small" style="margin-top:8px">Hands-on session covering HTML/CSS/JS, GitHub workflows, and a small MERN overview. Followed by Q&A and 1:1 mentoring sessions.</p>
+        </div>
+
+        <div class="talk">
+          <div style="font-weight:700">MSME Idea Hackathon 4.0 — Pitch</div>
+          <div class="muted small">Date: Oct 2024</div>
+          <p class="muted small" style="margin-top:8px">Pitched solutions for AI early disease prediction and early assist support using AI and digital marketplaces. Focused on wellbeing and early action.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB REPOS -->
+    <section id="github" class="reveal">
+      <div class="section-title">Selected GitHub Repositories</div>
+      <div class="grid repos-grid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="repo">
+          <div style="font-weight:700">AI-Skin-Diagnostic</div>
+          <div class="muted small">MobileNetV2, Streamlit, ensemble fusion</div>
+          <div style="margin-top:8px"><a href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/AI_based_skin_diagnostic_system.git')">Open Repo</a></div>
+        </div>
+        <div class="repo">
+          <div style="font-weight:700">Hospital-Appointment</div>
+          <div class="muted small">Java Servlets, MySQL, Postman</div>
+          <div style="margin-top:8px"><a href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/Appointment_system.git')">Open Repo</a></div>
+        </div>
+        <div class="repo">
+          <div style="font-weight:700">Event-Management</div>
+          <div class="muted small">PHP, MySQL, JS</div>
+          <div style="margin-top:8px"><a href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/event_management.git')">Open Repo</a></div>
+        </div>
+        <div class="repo">
+          <div style="font-weight:700">FullStack-Learning</div>
+          <div class="muted small">Mini projects & learning artifacts</div>
+          <div style="margin-top:8px"><a href="#" onclick="openGitHub(event,'https://github.com/Adhi-1235/python-learn.git')">Open Repo</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PODCAST -->
+    <!-- PODCAST SECTION (with external links placeholders) -->
+    <section id="podcast" class="reveal">
+      <div class="section-title">Podcast — Project Episodes</div>
+      <div style="display:grid; gap:12px;">
+
+      <article class="pod-ep">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+          <!-- Episode title links: replace href with your external podcast URL -->
+          <a class="pod-title" href="https://open.spotify.com/episode/2sLNeh3IVVdiWksHVyhqA4?si=HpTydyf4QyCYL__PUM9OTg" target="_blank" rel="noopener noreferrer">
+            Episode 1 — AI for Healthcare: Building the Skin Diagnostic App
+          </a>
+          <a class="pod-link" href="https://open.spotify.com/episode/2sLNeh3IVVdiWksHVyhqA4?si=HpTydyf4QyCYL__PUM9OTg" target="_blank" rel="noopener noreferrer">Open in Podcast</a>
+        </div>
+        <div class="muted small">Length: 04:10 • Released: Aug 2025</div>
+        <p class="muted small" style="margin-top:6px">
+          Show notes: Discussion about model choice (MobileNetV2), data challenges, deployment on Streamlit, and future roadmap.
+        </p>
+      </article>
+
+      <article class="pod-ep">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+          <a class="pod-title" href="https://open.spotify.com/episode/1AOpucwKLh5AidwvV1Vmtw?si=KEZW5efqTzGxSCMVWJ1k_Q" target="_blank" rel="noopener noreferrer">
+            Episode 2 — From Idea to Product: Event Management Platform
+          </a>
+          <a class="pod-link" href="https://open.spotify.com/episode/1AOpucwKLh5AidwvV1Vmtw?si=KEZW5efqTzGxSCMVWJ1k_Q" target="_blank" rel="noopener noreferrer">Open in Podcast</a>
+        </div>
+        <div class="muted small">Length: 4:04 • Released: Jul 2025</div>
+        <p class="muted small" style="margin-top:6px">
+          Show notes: Product decisions, vendor comparisons, and adding conversational UX with Dialogflow.
+        </p>
+      </article>
+
+      <article class="pod-ep">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+          <a class="pod-title" href="https://open.spotify.com/episode/2pVj3J0USwwgwDYegWDFVY?si=WhHFrSoPQD-LEYV7Hp3Jfw" target="_blank" rel="noopener noreferrer">
+            Episode 3 — Career & Learning: 160-Day Consistency
+          </a>
+          <a class="pod-link" href="https://open.spotify.com/episode/2pVj3J0USwwgwDYegWDFVY?si=WhHFrSoPQD-LEYV7Hp3Jfw" target="_blank" rel="noopener noreferrer">Open in Podcast</a>
+        </div>
+        <div class="muted small">Length: 10:10 • Released: May 2025</div>
+        <p class="muted small" style="margin-top:6px">
+          Show notes: Practical tips to stay consistent, scheduling practice time, and using projects to demonstrate skills.
+        </p>
+      </article>
+    </div>
+  </section>
+
+
+        
+
+    <!-- CONTACT -->
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="reveal">
+      <div class="section-title">Let’s Connect</div>
+      <p class="muted" style="margin-bottom:16px">
+        I’d love to collaborate, discuss opportunities, or share ideas.  
+        Feel free to reach out through any platform below.
+      </p>
+
+      <!-- Social Links -->
+       <div class="social-links">
+        <a href="mailto:techclevercode@gmail.com" class="social-btn" title="Email">
+          📧 Email
+        </a>
+        <a href="www.linkedin.com/in/adhithya-lp-14b81a271" target="_blank" class="social-btn" title="LinkedIn">
+          💼 LinkedIn
+        </a>
+        <a href="https://github.com/Adhi-1235" target="_blank" class="social-btn" title="GitHub">
+          💻 GitHub
+        </a>
+        <a href="https://youtu.be/QPQMcrEd3jU?si=zA6nkjAE3RDwQOMq" target="_blank" class="social-btn" title="YouTube">
+          ▶️ YouTube
+        </a>
+       </div>
+
+       <!-- Copy Email Button -->
+      <button class="copy-btn" onclick="copyEmail()">Copy Email</button>
+      <span id="copy-msg" class="muted small" style="margin-left:8px;"></span>
+
+      <!-- Contact Form -->
+      <iframe id="contactForm" src="https://forms.gle/cDBUxM7178LsxYZS7" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">
+        Loading…
+      </iframe>
+
+      </section>
+      <footer>
+        <div>© <strong>Adhithya Adhi</strong> — Built with ❤️ • B.Tech CSBS</div>
+        <div class="muted small">Made responsive & accessible • Themeable • Intro animation</div>
+      </footer>
+  </main>
+
+  <script>
+    /* ---------------- SPLASH / INTRO ---------------- */
+    const splash = document.getElementById('splash');
+    const splashDuration = 3200; // ms
+    window.addEventListener('load', ()=>{
+      // after a timeout fade splash out
+      setTimeout(()=>{
+        splash.style.transition = 'opacity .6s ease';
+        splash.style.opacity = '0';
+        setTimeout(()=>{ splash.remove(); }, 700);
+      }, splashDuration);
+    });
+
+    /* ---------------- MOBILE MENU ---------------- */
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.querySelector('.nav');
+    menuToggle.addEventListener('click', ()=>{
+      if(nav.style.display === 'flex'){
+        nav.style.display = 'none';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.right = '20px';
+        nav.style.top = '72px';
+        nav.style.background = 'var(--surface)';
+        nav.style.padding = '12px';
+        nav.style.borderRadius = '10px';
+        nav.style.boxShadow = '0 12px 36px rgba(0,0,0,0.08)';
+      }
+    });
+
+    /* ---------------- SCROLL TO SECTION ---------------- */
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    /* ---------------- REVEAL ON SCROLL ---------------- */
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) =>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){ en.target.classList.add('in-view'); obs.unobserve(en.target); }
+      });
+    },{ threshold: 0.12 });
+    reveals.forEach(r=> obs.observe(r));
+
+    /* ---------------- CONTACT FORM (local demo) ---------------- */
+    function copyEmail() {
+    navigator.clipboard.writeText("techclevercode@gmail.com");
+    document.getElementById("copy-msg").innerText = "Email copied!";
+    setTimeout(() => { 
+      document.getElementById("copy-msg").innerText = ""; 
+    }, 2000);
+  }
+
+    /* ---------------- GITHUB OPEN (placeholder) ---------------- */
+    function openGitHub(ev, url){ ev.preventDefault(); window.open(url, '_blank'); }
+
+    /* ---------------- THEME / PALETTES ---------------- */
+    const palettes = [
+      { id:'modern-blue', name:'Modern Blue', colors:{'--bg':'#0F1724','--surface':'#0B1220','--text':'#E6F0FF','--muted':'rgba(230,240,255,0.75)','--primary':'#0B5FFF','--secondary':'#0A7BFF','--accent':'#00D1FF','--card':'rgba(255,255,255,0.02)'} },
+      { id:'warm-sunrise', name:'Warm Sunrise', colors:{'--bg':'#FFF7F2','--surface':'#FFF0E8','--text':'#2A2A2A','--muted':'rgba(42,42,42,0.6)','--primary':'#FF6B6B','--secondary':'#FF9A6B','--accent':'#FFD36B','--card':'rgba(16,24,40,0.02)'} },
+      { id:'green-calm', name:'Green Calm', colors:{'--bg':'#F7FFF5','--surface':'#EAFEED','--text':'#123B2B','--muted':'rgba(18,59,43,0.7)','--primary':'#1FA67A','--secondary':'#2ECC8A','--accent':'#B8F2D0','--card':'rgba(16,24,40,0.02)'} },
+      { id:'midnight-violet', name:'Midnight Violet', colors:{'--bg':'#0E0B14','--surface':'#15121A','--text':'#F6F1FF','--muted':'rgba(246,241,255,0.72)','--primary':'#6B46C1','--secondary':'#9F7AEA','--accent':'#B794F4','--card':'rgba(255,255,255,0.02)'} },
+      { id:'corp-gray', name:'Corporate Gray', colors:{'--bg':'#F6F7F9','--surface':'#FFFFFF','--text':'#111827','--muted':'rgba(17,24,39,0.6)','--primary':'#2E3A59','--secondary':'#4B556E','--accent':'#9CA3AF','--card':'rgba(16,24,40,0.03)'} },
+      { id:'sunset-teal', name:'Sunset Teal', colors:{'--bg':'#FAFFFD','--surface':'#F0FFFC','--text':'#053F3B','--muted':'rgba(5,63,59,0.65)','--primary':'#0BC5A3','--secondary':'#00A3B7','--accent':'#FFB86B','--card':'rgba(16,24,40,0.02)'} }
+    ];
+
+    // create a small floating theme picker
+    (function createThemePicker(){
+      const wrapper = document.createElement('div'); wrapper.style.position='fixed'; wrapper.style.right='18px'; wrapper.style.bottom='18px'; wrapper.style.zIndex='70';
+      wrapper.style.display='grid'; wrapper.style.gap='6px';
+
+      const openBtn = document.createElement('button'); openBtn.className='btn'; openBtn.textContent='Theme'; openBtn.style.padding='10px 12px'; openBtn.onclick = ()=> menu.style.display = (menu.style.display==='grid')? 'none':'grid';
+      wrapper.appendChild(openBtn);
+
+      const menu = document.createElement('div'); menu.style.display='none'; menu.style.gridTemplateColumns='repeat(2,1fr)'; menu.style.gap='8px'; menu.style.background='var(--surface)'; menu.style.padding='10px'; menu.style.borderRadius='12px'; menu.style.boxShadow='0 12px 36px rgba(0,0,0,0.08)';
+
+      palettes.forEach(p =>{
+        const btn = document.createElement('button'); btn.style.border='0'; btn.style.padding='10px'; btn.style.borderRadius='8px'; btn.style.cursor='pointer'; btn.title=p.name;
+        btn.innerHTML = `<div style='width:120px;display:flex;gap:6px;align-items:center'><div style='width:36px;height:36px;border-radius:6px; background:${p.colors['--primary']}'></div><div style='font-size:13px'>${p.name}</div></div>`;
+        btn.onclick = ()=> applyPalette(p.id);
+        menu.appendChild(btn);
+      });
+
+      wrapper.appendChild(menu);
+      document.body.appendChild(wrapper);
+    })();
+
+    function applyPalette(id){
+      const p = palettes.find(x=>x.id===id); if(!p) return;
+      for(const k in p.colors){ document.documentElement.style.setProperty(k, p.colors[k]); }
+      localStorage.setItem('portfolio_theme', id);
+    }
+
+    // restore saved palette
+    (function restoreTheme(){
+      const saved = localStorage.getItem('portfolio_theme');
+      if(saved) applyPalette(saved);
+      else {
+        // default: corp-gray already set via :root
+      }
+    })();
+
+    /* ---------------- additional helpers ---------------- */
+    document.getElementById('downloadResume').addEventListener('click', ()=>{
+      // Replace this with your CV path
+      window.open('https://drive.google.com/file/d/1a9zhKV87sJ6AI9Jqai-lId_Bcwkxhcm_/view?usp=drive_link', '_blank');
+    });
+    
+    document.getElementById('downloadres').addEventListener('click', ()=>{
+      // Replace this with your resume path
+      window.open('https://drive.google.com/file/d/1jCamDlxryuUIkhrKbAUKnm0upaSgFGQ0/view?usp=drive_link', '_blank');
+    });
+    // keyboard accessibility: escape mobile menu
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ document.querySelector('.nav').style.display='none'; } });
+
+  </script>
+
+  <!--
+    USAGE NOTES:
+    1) Replace placeholder links (GitHub, resume, audio) with your real URLs.
+    2) Replace 'AA' logo with an inline SVG logo or <img src="..."> inside .logo-mark and .splash-logo.
+    3) Put podcast files in assets/ and resume in assets/ for local demo, or host them and use absolute URLs.
+    4) To deploy: push this HTML + assets to a GitHub repository and enable GitHub Pages (or use Netlify/Vercel).
+    5) If you want the site split into multiple files or a React version, I can generate that next.
+  -->
+
+</body>
+</html>
